@@ -94,7 +94,7 @@ export const BannerCanvas: React.FC = () => {
     function build() {
       if (!ban || !cv) return;
       const isMobile = window.innerWidth < 768;
-      dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+      dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       W = ban.clientWidth;
       H = ban.clientHeight;
       if (W <= 0 || H <= 0) return;
@@ -211,7 +211,7 @@ export const BannerCanvas: React.FC = () => {
       pmy = my;
 
       cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cx.fillStyle = `rgba(10,108,255,${0.42 - Math.min(0.26, sp * 0.012)})`;
+      cx.fillStyle = "#0a6cff";
       cx.fillRect(0, 0, W, H);
 
       sx += (mx - sx) * 0.3;

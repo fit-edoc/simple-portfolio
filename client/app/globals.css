@@ -88,82 +88,72 @@ body {
   color: #0c1b33;
 }
 
-/* Products list with square cells & gradient top (white to blue) */
-.hsep {
+/* Products list revealing pixel trail with small dots */
+.psep {
   display: flex;
-  gap: 5px;
+  align-items: center;
+  gap: 6px;
   width: 100%;
   max-width: 60ch;
-  margin-top: 14px;
+  margin-top: 10px;
   overflow: hidden;
   pointer-events: none;
 }
 
-.hc {
-  flex: 0 0 13px;
-  width: 13px;
-  height: 13px;
-  aspect-ratio: 1 / 1;
-  border-radius: 2px;
-  background: linear-gradient(180deg, #ffffff 0%, var(--cell-hot) 100%);
+.pd {
+  flex: 0 0 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 1px;
+  background: var(--cell);
   opacity: 0;
-  transform: scale(0);
+  transform: scale(0.2);
   transform-origin: center center;
 }
 
-.row.in .hc {
-  animation: heatEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  animation-delay: calc(var(--row-delay, 0ms) + var(--i) * 24ms);
+.row.in .pd {
+  animation: pixelDotReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--row-delay, 0ms) + var(--i) * 18ms);
 }
 
-.row.in:hover .hc {
-  animation: heatSweep 0.55s ease-out forwards;
-  animation-delay: calc(var(--i) * 18ms);
+.row.in:hover .pd {
+  animation: pixelDotSweep 0.5s ease-out forwards;
+  animation-delay: calc(var(--i) * 14ms);
 }
 
-@keyframes heatEnter {
+@keyframes pixelDotReveal {
   0% {
     opacity: 0;
-    transform: scale(0);
-    background: linear-gradient(180deg, #ffffff 0%, var(--ice) 100%);
+    transform: scale(0.2);
+    background: var(--cell-hot);
   }
-  35% {
+  50% {
     opacity: 1;
-    transform: scale(1.15);
-    background: linear-gradient(180deg, #ffffff 0%, var(--cell-hot) 100%);
-  }
-  70% {
-    opacity: 1;
-    transform: scale(1);
-    background: linear-gradient(180deg, #ffffff 0%, var(--cell-mid) 100%);
+    transform: scale(1.35);
+    background: var(--cell-hot);
   }
   100% {
-    opacity: 1;
+    opacity: 0.75;
     transform: scale(1);
-    background: linear-gradient(180deg, #ffffff 0%, var(--cell) 100%);
+    background: var(--cell);
   }
 }
 
-@keyframes heatSweep {
+@keyframes pixelDotSweep {
   0% {
-    opacity: 1;
+    opacity: 0.75;
     transform: scale(1);
-    background: linear-gradient(180deg, #ffffff 0%, var(--cell) 100%);
+    background: var(--cell);
   }
-  35% {
+  45% {
     opacity: 1;
-    transform: scale(1.22);
-    background: linear-gradient(180deg, #ffffff 0%, var(--cell-hot) 100%);
-  }
-  70% {
-    opacity: 1;
-    transform: scale(1.08);
-    background: linear-gradient(180deg, #ffffff 0%, var(--cell-mid) 100%);
+    transform: scale(1.5);
+    background: var(--cell-hot);
   }
   100% {
-    opacity: 1;
+    opacity: 0.9;
     transform: scale(1);
-    background: linear-gradient(180deg, #ffffff 0%, var(--cell) 100%);
+    background: var(--cell-mid);
   }
 }
 
@@ -207,12 +197,12 @@ body {
     opacity: 1;
     transform: none;
   }
-  .hc {
-    opacity: 1;
-    transform: scaleX(1);
+  .pd {
+    opacity: 0.75;
+    transform: scale(1);
   }
-  .row.in .hc,
-  .row.in:hover .hc {
+  .row.in .pd,
+  .row.in:hover .pd {
     animation: none;
   }
 }

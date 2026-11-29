@@ -79,7 +79,7 @@ const PRODUCTS: Product[] = [
   },
 ];
 
-const CELL_COUNT = 28;
+const DOT_COUNT = 32;
 
 const ProductRow: React.FC<{ product: Product; index: number }> = ({
   product,
@@ -114,7 +114,7 @@ const ProductRow: React.FC<{ product: Product; index: number }> = ({
   return (
     <div
       ref={rowRef}
-      className="row group relative grid grid-cols-[34px_1fr] min-[701px]:grid-cols-[34px_1fr_auto] gap-x-[18px] gap-y-[6px] py-[22px] border-none text-inherit no-underline items-start transition-[padding-left] duration-[180ms] ease-out hover:pl-[10px]"
+      className="row group relative grid grid-cols-[34px_1fr_auto] gap-x-[18px] py-[18px] border-none text-inherit no-underline items-center transition-[padding-left] duration-[180ms] ease-out hover:pl-[10px]"
       style={
         {
           "--row-delay": `${index * 70}ms`,
@@ -147,7 +147,7 @@ const ProductRow: React.FC<{ product: Product; index: number }> = ({
         )}
       </a>
 
-      {/* Product Body */}
+      {/* Product Name & Revealing Pixel Dots */}
       <div className="pbody max-w-[60ch] w-full min-w-0">
         <h3 className="m-0 font-normal text-[clamp(18px,2vw,22px)] transition-colors duration-150 group-hover:text-[var(--link)]">
           <a
@@ -171,36 +171,27 @@ const ProductRow: React.FC<{ product: Product; index: number }> = ({
             </svg>
           </a>
         </h3>
-        <p
-          className="mt-1.5 mb-0 text-sm leading-[1.5] max-w-[60ch]"
-          style={{ color: "var(--mut)" }}
-        >
-          {product.desc}
-        </p>
 
-        {/* Small height square staggered heat cells with white-to-blue gradient */}
-        <div className="hsep" aria-hidden="true">
-          {Array.from({ length: CELL_COUNT }, (_, k) => (
+        {/* Revealing pixel trail with small dots */}
+        <div className="psep" aria-hidden="true">
+          {Array.from({ length: DOT_COUNT }, (_, k) => (
             <i
               key={k}
-              className="hc"
+              className="pd"
               style={{ "--i": k } as React.CSSProperties}
             />
           ))}
         </div>
       </div>
 
-      {/* Meta: Year, Stack & Direct Link to Separate Case Study */}
+      {/* Direct Link to Separate Case Study */}
       <div
-        className="meta text-xs col-start-2 min-[701px]:col-auto text-left min-[701px]:text-right max-w-[240px] leading-[1.5] flex flex-col items-start min-[701px]:items-end gap-1.5"
+        className="meta text-xs text-right leading-[1.5] flex items-center justify-end"
         style={{ color: "var(--mut)" }}
       >
-        <span>
-          {product.year} · {product.stack}
-        </span>
         <Link
           href={`/case-study/${product.slug}`}
-          className="inline-flex items-center gap-1 text-xs font-semibold cursor-pointer transition-colors duration-150 hover:underline text-[var(--link)] group/link"
+          className="inline-flex items-center gap-1 text-xs font-semibold cursor-pointer transition-colors duration-150 hover:underline text-[var(--link)] group/link whitespace-nowrap"
         >
           <span>Case Study</span>
           <svg
