@@ -5,8 +5,16 @@ const nextConfig: NextConfig = {
     root: process.cwd(),
   },
   productionBrowserSourceMaps: false,
+  compress: true,
+  poweredByHeader: false,
+  reactStrictMode: true,
   experimental: {
-    cpus: 1,
+    optimizePackageImports: [
+      "lucide-react",
+      "motion",
+      "@tabler/icons-react",
+      "react-icons",
+    ],
   },
   typescript: {
     ignoreBuildErrors: true,

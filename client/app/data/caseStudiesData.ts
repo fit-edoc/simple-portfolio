@@ -20,9 +20,60 @@ export interface CaseStudy {
   whyBuilt: string[];
   architecture: ArchitectureHighlight[];
   impact: string[];
+  futureFeatures?: string[];
 }
 
 export const CASE_STUDIES: CaseStudy[] = [
+  {
+    slug: "magnetlinks",
+    id: "MagnetLinks",
+    name: "MagnetLinks",
+    tagline: "Handcrafted Link-in-Bio Templates Beyond the Generic Stack",
+    category: "Creator Tools & Link-in-Bio",
+    year: "2026",
+    readTime: "4 min read",
+    href: "https://magnetlinks.vercel.app/",
+    icon: "/favicons/magnetlinks.png",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    quote:
+      "Linktree is already there—so why build another? Because creators deserve expressive, distinct templates instead of the same recycled vertical stack of buttons.",
+    problem: [
+      "The first question that comes to mind is obvious: Linktree is already there, so why did I build MagnetLinks? When I looked closely at existing link-in-bio platforms, I realized they all suffer from the same limitation—they essentially offer only one type of template.",
+      "No matter how much you tweak the colors, fonts, or background, a Linktree page always feels like the exact same vertical stack of rectangular buttons. Creators, developers, and designers spend hours crafting unique work, only to funnel their audience into a generic, cookie-cutter directory weighed down by heavy scripts and cookie tracking.",
+    ],
+    whyBuilt: [
+      "I built MagnetLinks to reimagine the link-in-bio experience with genuinely new template designs—handcrafted layouts that feel like a bespoke mini-website rather than a monotonous list of links.",
+      "Every detail is tuned for visual craft, clean typography, instant edge delivery, and zero cookie tracking. Instead of forcing every creator into one rigid grid, MagnetLinks lets you bring everything you create, share, and love into one intentional space.",
+    ],
+    architecture: [
+      {
+        title: "Multi-Template Layout Architecture",
+        description:
+          "Decouples user profile and link data from presentation, allowing creators to switch between structurally distinct template designs rather than superficial color-only themes.",
+      },
+      {
+        title: "Edge-First Rendering & Zero Cookie Tracking",
+        description:
+          "Serves lightweight, fast-loading creator pages directly from the edge without invasive tracking cookies or bloated client-side bundles.",
+      },
+      {
+        title: "Craft-Focused Design System",
+        description:
+          "Pairs custom typography scales, responsive grids, and crisp iconography so every link hub maintains high visual polish across mobile and desktop viewports.",
+      },
+    ],
+    impact: [
+      "Breaks the single-template link-in-bio limitation with fresh, design-forward layouts.",
+      "Delivers sub-second page loads with zero cookie tracking.",
+      "Gives creators a cohesive, branded space to unify their projects, writing, and social links.",
+    ],
+    futureFeatures: [
+      "Embedded Forms & Lead Capture: Native contact, feedback, and email signup forms directly inside link pages so visitors can connect without leaving.",
+      "Privacy-First Analytics: Lightweight, cookie-free insights for link clicks, referrer sources, and form conversions.",
+      "Interactive Utility Blocks: Built-in widgets for calendar booking, media previews, newsletter embeds, and custom domain support.",
+      "Expanded Template Library: New specialized layouts tailored for developers, writers, indie makers, and studios.",
+    ],
+  },
   {
     slug: "prospail",
     id: "Prospail",

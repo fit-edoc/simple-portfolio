@@ -271,6 +271,25 @@ export default async function CaseStudyPage({ params }: PageProps) {
               </ul>
             </section>
 
+            {/* Section: Future features (when defined) */}
+            {study.futureFeatures && study.futureFeatures.length > 0 && (
+              <section className="reveal-text-4 space-y-4 sm:space-y-5">
+                <h2 className="m-0 text-xl sm:text-2xl font-normal text-[var(--fg)] tracking-tight">
+                  Future features
+                </h2>
+                <ul className="list-none p-0 m-0 space-y-2.5 text-[15px] sm:text-[16px] leading-[1.7] text-[var(--fg)] opacity-90">
+                  {study.futureFeatures.map((feat, i) => (
+                    <li key={i} className="flex items-start gap-3">
+                      <span className="text-[var(--mut)] select-none" aria-hidden="true">
+                        —
+                      </span>
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
             {/* Bottom Navigation Between Projects - Quiet & Editorial with SVG icons */}
             <nav
               aria-label="Other case studies"

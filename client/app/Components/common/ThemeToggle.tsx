@@ -47,7 +47,7 @@ export const ThemeToggle: React.FC<{ className?: string }> = ({ className = "" }
     <div
       role="radiogroup"
       aria-label="Theme mode selection"
-      className={`inline-flex items-center p-0.5 rounded-full border text-xs select-none transition-all duration-150 ${className}`}
+      className={`inline-flex items-center p-0.5 rounded-full  text-xs select-none transition-all duration-150 ${className}`}
       style={{
         backgroundColor: isDark ? "rgba(255, 255, 255, 0.08)" : "var(--ice)",
         borderColor: isDark ? "rgba(255, 255, 255, 0.16)" : "var(--cell)",
@@ -81,7 +81,7 @@ export const ThemeToggle: React.FC<{ className?: string }> = ({ className = "" }
           <circle cx="12" cy="12" r="4" />
           <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
         </svg>
-        <span>Light</span>
+      
       </button>
 
       {/* Dark option with white background when selected */}
@@ -114,7 +114,7 @@ export const ThemeToggle: React.FC<{ className?: string }> = ({ className = "" }
         >
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
         </svg>
-        <span>Dark</span>
+        
       </button>
     </div>
   );

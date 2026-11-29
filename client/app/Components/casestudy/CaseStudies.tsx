@@ -252,6 +252,25 @@ export const CaseStudies: React.FC = () => {
             </ul>
           </section>
 
+          {/* Section: Future features (when defined) */}
+          {activeStudy.futureFeatures && activeStudy.futureFeatures.length > 0 && (
+            <section className="reveal-text-4 space-y-4 sm:space-y-5">
+              <h4 className="m-0 text-xl sm:text-2xl font-normal text-[var(--fg)] tracking-tight">
+                Future features
+              </h4>
+              <ul className="list-none p-0 m-0 space-y-2.5 text-[15px] sm:text-[16px] leading-[1.7] text-[var(--fg)] opacity-90">
+                {activeStudy.futureFeatures.map((feat, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <span className="text-[var(--mut)] select-none" aria-hidden="true">
+                      —
+                    </span>
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           {/* Closing - Understated single text link with SVG arrow */}
           <div className="reveal-text-4 pt-4 sm:pt-6">
             <Link

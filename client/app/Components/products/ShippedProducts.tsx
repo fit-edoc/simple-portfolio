@@ -15,6 +15,15 @@ interface Product {
 
 const PRODUCTS: Product[] = [
   {
+    name: "MagnetLinks",
+    slug: "magnetlinks",
+    href: "https://magnetlinks.vercel.app/",
+    desc: "A craft-first link-in-bio platform built to break away from Linktree's single-template mold, offering distinct, expressive template designs with instant edge delivery and zero cookie tracking.",
+    year: "2026",
+    stack: "Next.js, TypeScript, Tailwind CSS",
+    icon: "/favicons/magnetlinks.png",
+  },
+  {
     name: "Prospail",
     slug: "prospail",
     href: "https://prospail.vercel.app/",
